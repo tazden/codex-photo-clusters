@@ -1,35 +1,52 @@
 import { StatusBar } from 'expo-status-bar';
-import { Platform, StyleSheet } from 'react-native';
+import { ScrollView, StyleSheet } from 'react-native';
 
-import EditScreenInfo from '@/components/EditScreenInfo';
-import { Text, View } from '@/components/Themed';
+import { ThemedText, ThemedView } from '@/components/Themed';
+import { useI18n } from '@/contexts/I18nContext';
 
 export default function ModalScreen() {
+  const { t } = useI18n();
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Modal</Text>
-      <View style={styles.separator} lightColor="#eee" darkColor="rgba(255,255,255,0.1)" />
-      <EditScreenInfo path="app/modal.tsx" />
+    <ThemedView style={styles.container}>
+      <ScrollView contentContainerStyle={styles.content}>
+        <ThemedText type="title">{t('howWorks')}</ThemedText>
+        <ThemedText style={styles.paragraph}>{t('desc1')}</ThemedText>
 
-      {/* Use a light status bar on iOS to account for the black space above the modal */}
-      <StatusBar style={Platform.OS === 'ios' ? 'light' : 'auto'} />
-    </View>
+        <ThemedText type="subtitle" style={styles.subheading}>
+          {t('presetsTitle')}
+        </ThemedText>
+        <ThemedText style={styles.paragraph}>{t('presetsBody')}</ThemedText>
+
+        <ThemedText type="subtitle" style={styles.subheading}>
+          {t('tipsTitle')}
+        </ThemedText>
+        <ThemedText style={styles.listItem}>- {t('tip1')}</ThemedText>
+        <ThemedText style={styles.listItem}>- {t('tip2')}</ThemedText>
+        <ThemedText style={styles.listItem}>- {t('tip3')}</ThemedText>
+      </ScrollView>
+      <StatusBar style="light" />
+    </ThemedView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
+    padding: 20,
   },
-  title: {
-    fontSize: 20,
-    fontWeight: 'bold',
+  content: {
+    paddingBottom: 16,
   },
-  separator: {
-    marginVertical: 30,
-    height: 1,
-    width: '80%',
+  paragraph: {
+    lineHeight: 20,
+    marginBottom: 8,
+  },
+  subheading: {
+    marginTop: 8,
+    marginBottom: 4,
+  },
+  listItem: {
+    lineHeight: 20,
+    marginBottom: 4,
   },
 });
